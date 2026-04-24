@@ -2,7 +2,7 @@
 
 **La plateforme de formation d'équipes pour les projets finaux TS4A.**
 
-MercatoTS4A est une application Ruby on Rails qui permet aux participants de la formation TS4A de proposer des projets finaux, de constituer leurs équipes et de gérer le cycle de vie complet du mercato — de la soumission à la validation, jusqu'au verrouillage de l'équipe.
+MercatoTS4A est une application Ruby on Rails qui permet aux participants de la formation TS4A de proposer des projets finaux, de constituer leurs équipes et de gérer le cycle de vie complet du mercato - de la soumission à la validation, jusqu'au verrouillage de l'équipe.
 
 ---
 
@@ -79,8 +79,8 @@ mercato-ts4a/
 
 Avant de commencer, assurez-vous d'avoir installé :
 
-- **Ruby** `>= 3.2.2` — [rbenv](https://github.com/rbenv/rbenv) ou [RVM](https://rvm.io/) recommandé
-- **Bundler** `>= 2.4` — `gem install bundler`
+- **Ruby** `>= 3.2.2` - [rbenv](https://github.com/rbenv/rbenv) ou [RVM](https://rvm.io/) recommandé
+- **Bundler** `>= 2.4` - `gem install bundler`
 - **Node.js** `>= 18` (requis par Sprockets/Asset Pipeline)
 - **libvips** ou **ImageMagick** (requis par Active Storage pour le redimensionnement)
   - macOS : `brew install vips`
@@ -217,7 +217,7 @@ rails assets:clobber
 
 ---
 
-## Asset Pipeline — Concepts clés
+## Asset Pipeline - Concepts clés
 
 Ce projet utilise l'**Asset Pipeline** de Rails (Sprockets) pour gérer les fichiers CSS et JavaScript :
 
@@ -226,7 +226,7 @@ Ce projet utilise l'**Asset Pipeline** de Rails (Sprockets) pour gérer les fich
 - **Fingerprinting** : le hash MD5 dans le nom de fichier invalide le cache navigateur automatiquement
 - **Point d'entrée** : `app/assets/stylesheets/application.scss` et `app/assets/javascripts/application.js`
 
-## Active Storage — Concepts clés
+## Active Storage - Concepts clés
 
 Active Storage gère les uploads de fichiers sans plugin externe :
 
