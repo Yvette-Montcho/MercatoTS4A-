@@ -1,0 +1,97 @@
+// app/assets/stylesheets/_variables.scss — surcharge des variables Bootstrap et variables custom
+// Ce fichier est importé AVANT Bootstrap pour personnaliser les couleurs, tailles, etc.
+
+// ─── Couleurs principales (Palette MercatoTS4A) ───────────────────────────────
+
+// Couleur primaire : bleu profond de TS4A (surcharge la variable Bootstrap $primary)
+$primary: #1a56db;
+
+// Couleur secondaire : gris anthracite pour les textes et accents
+$secondary: #6b7280;
+
+// Couleur de succès : vert vif pour les confirmations et statuts positifs
+$success: #0e9f6e;
+
+// Couleur d'avertissement : jaune/orange pour les alertes et statuts en attente
+$warning: #f59e0b;
+
+// Couleur de danger : rouge pour les erreurs et suppressions
+$danger: #e02424;
+
+// Couleur d'info : bleu clair pour les messages informatifs
+$info: #3b82f6;
+
+// ─── Couleurs de fond ─────────────────────────────────────────────────────────
+
+// Fond principal clair (légèrement plus grisé que blanc pur)
+$body-bg: #f3f4f6;
+
+// Couleur du texte principal (quasi-noir)
+$body-color: #111827;
+
+// ─── Typographie ──────────────────────────────────────────────────────────────
+
+// Famille de police : Geist (moderne) avec fallback sur la police système
+$font-family-sans-serif: "Geist", "Inter", -apple-system, BlinkMacSystemFont,
+                          "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// Taille de base du texte (16px = 1rem)
+$font-size-base: 1rem;
+
+// Hauteur de ligne confortable pour la lecture
+$line-height-base: 1.6;
+
+// ─── Rayon des bordures (arrondi des éléments) ────────────────────────────────
+
+// Rayon standard pour les cards, boutons et inputs
+$border-radius: 0.5rem;
+
+// Rayon pour les éléments légèrement plus arrondis
+$border-radius-lg: 0.75rem;
+
+// Rayon pour les petits éléments (badges, labels)
+$border-radius-sm: 0.35rem;
+
+// ─── Ombres ───────────────────────────────────────────────────────────────────
+
+// Ombre légère pour les cards (profondeur subtile)
+$box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+
+// Ombre moyenne pour les éléments au survol (effect de lift)
+$box-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+// ─── Navbar ───────────────────────────────────────────────────────────────────
+
+// Hauteur de la navbar principale
+$navbar-height: 64px;
+
+// ─── Cards ────────────────────────────────────────────────────────────────────
+
+// Bordure des cards (transparente = pas de bordure par défaut)
+$card-border-color: transparent;
+
+// Padding interne des cards
+$card-spacer-y: 1.25rem;
+$card-spacer-x: 1.25rem;
+
+// ─── Transitions ──────────────────────────────────────────────────────────────
+
+// Durée standard des transitions CSS (hover, focus, etc.)
+$transition-base: all 0.2s ease-in-out;
+
+// ─── Variables CSS custom (disponibles partout via var(--...)) ─────────────────
+// Ces variables sont exposées comme custom properties CSS pour usage dans les templates
+
+:root {
+  // Couleur de gradient pour le hero section
+  --hero-gradient-start: #{$primary};
+
+  // Couleur de fin du gradient hero
+  --hero-gradient-end: darken($primary, 15%);
+
+  // Hauteur de la navbar (pour calculer le padding-top des sections sticky)
+  --navbar-height: #{$navbar-height};
+
+  // Rayon de bordure pour les images de couverture
+  --cover-border-radius: #{$border-radius-lg};
+}

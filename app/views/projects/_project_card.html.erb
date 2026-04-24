@@ -1,0 +1,85 @@
+<%# app/views/projects/_project_card.html.erb — partiel réutilisable pour afficher un projet en card %>
+<%# Utilisé sur la page d'accueil, la liste des projets et les résultats de recherche %>
+<%# Variable locale : project (objet Project) passé lors du rendu du partiel %>
+
+<%# Card Bootstrap avec ombre et effets de survol %>
+<div class="card h-100 shadow-sm project-card border-0">
+
+  <%# ─── Image de couverture du projet ─── %>
+  <%# Active Storage : affiche l'image si elle existe, sinon un placeholder %>
+  <% if project.cover_image.attached? %>
+    <%# image_tag avec variant Active Storage : redimensionné à 300x200px %>
+    <%= link_to project_path(project) do %>
+      <%= image_tag project.thumbnail,
+                    class: "card-img-top project-cover",
+                    alt: "Image de couverture de #{project.title}" %>
+    <% end %>
+  <% else %>
+    <%# Placeholder coloré si pas d'image de couverture %>
+    <%= link_to project_path(project), class: "text-decoration-none" do %>
+      <div class="card-img-top project-cover-placeholder bg-primary d-flex align-items-center justify-content-center">
+        <%# Icône de projet par défaut %>
+        <i class="fa-solid fa-rocket text-white" style="font-size: 3rem; opacity: 0.5;"></i>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%# ─── Corps de la card ─── %>
+  <div class="card-body d-flex flex-column">
+
+    <%# Badges de statut et disponibilité %>
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <%# Badge de statut du projet (couleur selon l'état) %>
+      <span class="badge <%= project_status_badge_class(project) %>">
+        <%= project_status_label(project) %>
+      </span>
+
+      <%# Badge de places disponibles %>
+      <% if project.open_for_applications? %>
+        <span class="badge bg-success">
+          <i class="fa-solid fa-user-plus me-1"></i><%= project.available_spots %> place(s)
+        </span>
+      <% end %>
+    </div>
+
+    <%# Titre du projet — lien vers la page de détail %>
+    <h5 class="card-title fw-bold">
+      <%= link_to project.title, project_path(project), class: "text-decoration-none text-dark stretched-link" %>
+    </h5>
+
+    <%# Résumé de la description (150 premiers caractères) %>
+    <p class="card-text text-muted small flex-grow-1">
+      <%= project.summary %>
+    </p>
+
+    <%# ─── Pied de la card : porteur et taille d'équipe ─── %>
+    <div class="card-footer bg-transparent border-0 px-0 pb-0 mt-2">
+      <div class="d-flex justify-content-between align-items-center">
+
+        <%# Informations sur le porteur du projet %>
+        <div class="d-flex align-items-center">
+          <%# Avatar du porteur (miniature 24x24) %>
+          <% if project.owner.avatar.attached? %>
+            <%= image_tag project.owner.avatar.variant(resize_to_fill: [24, 24]),
+                          class: "rounded-circle me-1",
+                          alt: "Avatar de #{project.owner.full_name}" %>
+          <% else %>
+            <%# Icône par défaut si pas d'avatar %>
+            <i class="fa-solid fa-user-circle text-muted me-1"></i>
+          <% end %>
+          <%# Nom du porteur %>
+          <small class="text-muted"><%= project.owner.full_name %></small>
+        </div>
+
+        <%# Taille de l'équipe : membres actuels / total souhaité %>
+        <small class="text-muted">
+          <i class="fa-solid fa-users me-1"></i>
+          <%# +1 pour le porteur lui-même %>
+          <%= project.members.count + 1 %>/<%= project.team_size %>
+        </small>
+
+      </div>
+    </div>
+
+  </div>
+</div>

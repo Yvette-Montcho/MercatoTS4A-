@@ -1,0 +1,94 @@
+// app/assets/stylesheets/components/_forms.scss — personnalisation des formulaires
+// Améliore l'apparence des inputs Bootstrap avec des styles plus modernes
+
+// ─── Champs de saisie ─────────────────────────────────────────────────────────
+
+// Styles de base pour tous les champs (input, textarea, select)
+.form-control,
+.form-select {
+  // Arrondit les coins des champs de formulaire
+  border-radius: 0.5rem;
+
+  // Réduit la hauteur de la bordure par défaut Bootstrap
+  border: 1.5px solid #d1d5db;
+
+  // Transition fluide pour le focus
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  // ─── Style au focus (quand l'utilisateur clique dans le champ) ───
+  &:focus {
+    // Bordure bleue primaire au focus
+    border-color: #1a56db;
+
+    // Halo bleu léger autour du champ pour indiquer le focus
+    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+  }
+}
+
+// Hauteur plus confortable pour les textareas de description
+textarea.form-control {
+  // Hauteur minimale pour une description Markdown
+  min-height: 200px;
+
+  // Police monospace pour faciliter la lisibilité du Markdown
+  font-family: "Fira Code", "Courier New", monospace;
+
+  // Taille légèrement réduite pour la police monospace
+  font-size: 0.9rem;
+}
+
+// ─── Champ de fichier (Active Storage) ───────────────────────────────────────
+
+// Style personnalisé pour les inputs de type file
+.form-control[type="file"] {
+  // Curseur pointer pour indiquer que c'est cliquable
+  cursor: pointer;
+
+  // Padding pour espacer le bouton "Choisir un fichier" du texte
+  padding: 0.5rem 0.75rem;
+}
+
+// ─── Labels ───────────────────────────────────────────────────────────────────
+
+// Améliore la lisibilité des labels
+.form-label {
+  // Taille légèrement plus petite pour les labels
+  font-size: 0.9rem;
+
+  // Espacement réduit entre le label et le champ
+  margin-bottom: 0.35rem;
+
+  // Couleur légèrement plus sombre que le texte standard
+  color: #374151;
+}
+
+// ─── Messages d'aide sous les champs ─────────────────────────────────────────
+
+// Style des textes d'aide (form-text)
+.form-text {
+  // Couleur gris moyen pour les messages d'aide
+  color: #9ca3af;
+
+  // Taille réduite pour ne pas surcharger visuellement
+  font-size: 0.8rem;
+}
+
+// ─── Zone de prévisualisation d'image ────────────────────────────────────────
+
+// Container pour la prévisualisation des images uploadées
+.image-preview-container {
+  // Fond légèrement grisé pour la zone de prévisualisation
+  background-color: #f9fafb;
+
+  // Bordure en pointillés pour indiquer la zone d'upload
+  border: 2px dashed #d1d5db;
+
+  // Arrondi des coins
+  border-radius: 0.5rem;
+
+  // Padding interne
+  padding: 1rem;
+
+  // Centrage du contenu
+  text-align: center;
+}

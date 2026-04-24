@@ -1,0 +1,172 @@
+<%# app/views/pages/home.html.erb — page d'accueil du mercato TS4A %>
+<%# Présente la plateforme, les statistiques et les projets en vedette %>
+
+<%# Définit le titre de l'onglet du navigateur pour cette page %>
+<% content_for :title, "Accueil" %>
+
+<%# ─── Section Hero : présentation principale ─── %>
+<%# Bannière d'accueil avec gradient et call-to-action %>
+<section class="hero-section bg-primary text-white py-5">
+  <div class="container py-4">
+    <div class="row align-items-center">
+
+      <%# Colonne texte : titre, sous-titre, boutons d'action %>
+      <div class="col-lg-7 mb-4 mb-lg-0">
+        <%# Badge indiquant la période du mercato %>
+        <span class="badge bg-warning text-dark mb-3 fs-6">
+          <i class="fa-solid fa-fire me-1"></i>Mercato ouvert !
+        </span>
+
+        <%# Titre principal de la page d'accueil %>
+        <h1 class="display-4 fw-bold mb-3">
+          Trouvez votre équipe pour le projet final
+        </h1>
+
+        <%# Description de la plateforme %>
+        <p class="lead mb-4 opacity-75">
+          Bienvenue dans le mercato TS4A ! Proposez votre projet, rejoignez une équipe,
+          et lancez-vous dans l'aventure du projet final. Vous avez jusqu'à la semaine 10.
+        </p>
+
+        <%# Boutons d'action principaux %>
+        <div class="d-flex gap-3 flex-wrap">
+          <%# Bouton principal : voir tous les projets %>
+          <%= link_to projects_path, class: "btn btn-warning btn-lg" do %>
+            <i class="fa-solid fa-magnifying-glass me-2"></i>Explorer les projets
+          <% end %>
+
+          <%# Bouton secondaire : proposer un projet (connectés uniquement) %>
+          <% if user_signed_in? %>
+            <%= link_to new_project_path, class: "btn btn-outline-light btn-lg" do %>
+              <i class="fa-solid fa-plus me-2"></i>Proposer un projet
+            <% end %>
+          <% else %>
+            <%# Invitation à s'inscrire pour les visiteurs non connectés %>
+            <%= link_to new_user_registration_path, class: "btn btn-outline-light btn-lg" do %>
+              <i class="fa-solid fa-user-plus me-2"></i>Rejoindre TS4A
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+
+      <%# Colonne illustration (droite) %>
+      <div class="col-lg-5 text-center">
+        <%# Icône décorative grande pour symboliser la collaboration %>
+        <i class="fa-solid fa-people-group text-warning" style="font-size: 10rem; opacity: 0.3;"></i>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<%# ─── Section Statistiques ─── %>
+<%# Chiffres clés de la plateforme en temps réel %>
+<section class="stats-section bg-light py-4 border-bottom">
+  <div class="container">
+    <div class="row text-center g-3">
+
+      <%# Statistique 1 : nombre de projets disponibles %>
+      <div class="col-4">
+        <div class="stat-item">
+          <%# Nombre calculé dans le controller (PagesController#home) %>
+          <h3 class="fw-bold text-primary mb-0"><%= @total_projects %></h3>
+          <small class="text-muted">Projets proposés</small>
+        </div>
+      </div>
+
+      <%# Statistique 2 : nombre de participants inscrits %>
+      <div class="col-4">
+        <div class="stat-item">
+          <%# Nombre d'utilisateurs enregistrés sur la plateforme %>
+          <h3 class="fw-bold text-success mb-0"><%= @total_participants %></h3>
+          <small class="text-muted">Participants</small>
+        </div>
+      </div>
+
+      <%# Statistique 3 : projets avec places disponibles %>
+      <div class="col-4">
+        <div class="stat-item">
+          <%# Nombre de projets encore ouverts aux candidatures %>
+          <h3 class="fw-bold text-warning mb-0"><%= @open_projects_count %></h3>
+          <small class="text-muted">Places disponibles</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<%# ─── Section Projets en vedette ─── %>
+<%# Grille des 6 derniers projets validés %>
+<section class="featured-projects py-5">
+  <div class="container">
+
+    <%# En-tête de section %>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold">Projets récents</h2>
+      <%# Lien vers la liste complète des projets %>
+      <%= link_to "Voir tous →", projects_path, class: "btn btn-outline-primary" %>
+    </div>
+
+    <%# Grille Bootstrap responsive : 1 colonne mobile, 2 tablette, 3 desktop %>
+    <div class="row g-4">
+      <%# Itère sur les 6 projets chargés dans PagesController#home %>
+      <% @featured_projects.each do |project| %>
+        <%# Chaque projet occupe 1/3 de la largeur sur grand écran %>
+        <div class="col-md-6 col-lg-4">
+          <%# Partiel de card projet réutilisable %>
+          <%= render "projects/project_card", project: project %>
+        </div>
+      <% end %>
+
+      <%# Message si aucun projet n'est encore disponible %>
+      <% if @featured_projects.empty? %>
+        <div class="col-12">
+          <div class="text-center py-5 text-muted">
+            <i class="fa-solid fa-folder-open fa-3x mb-3"></i>
+            <p>Aucun projet disponible pour le moment. Soyez le premier à en proposer un !</p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+  </div>
+</section>
+
+<%# ─── Section Comment ça marche ─── %>
+<%# Explique le processus du mercato en 3 étapes %>
+<section class="how-it-works bg-light py-5">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-5">Comment fonctionne le mercato ?</h2>
+
+    <div class="row g-4 text-center">
+      <%# Étape 1 %>
+      <div class="col-md-4">
+        <div class="step-card p-4">
+          <%# Numéro de l'étape dans un cercle coloré %>
+          <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:60px;height:60px;font-size:1.5rem;font-weight:bold;">1</div>
+          <h5 class="fw-bold">Proposez un projet</h5>
+          <p class="text-muted">Décrivez votre idée de projet, définissez votre stack technique et soumettez-la à l'équipe TS4A pour validation.</p>
+        </div>
+      </div>
+
+      <%# Étape 2 %>
+      <div class="col-md-4">
+        <div class="step-card p-4">
+          <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:60px;height:60px;font-size:1.5rem;font-weight:bold;">2</div>
+          <h5 class="fw-bold">Constituez votre équipe</h5>
+          <p class="text-muted">Recrutez 3 à 4 coéquipiers motivés, ou rejoignez un projet existant qui vous correspond.</p>
+        </div>
+      </div>
+
+      <%# Étape 3 %>
+      <div class="col-md-4">
+        <div class="step-card p-4">
+          <div class="step-number bg-warning text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:60px;height:60px;font-size:1.5rem;font-weight:bold;">3</div>
+          <h5 class="fw-bold">Verrouillez et lancez !</h5>
+          <p class="text-muted">Une fois votre équipe complète, verrouillez le projet avant la deadline et lancez-vous dans l'aventure !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

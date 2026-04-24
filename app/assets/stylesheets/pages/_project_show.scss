@@ -1,0 +1,110 @@
+// app/assets/stylesheets/pages/_project_show.scss — styles de la page détail d'un projet
+// Personnalise l'affichage de la description Markdown et des éléments de la sidebar
+
+// ─── Image de couverture (grand format) ──────────────────────────────────────
+
+// Image de couverture sur la page de détail
+.project-cover-detail {
+  // Hauteur maximale pour l'image de couverture
+  max-height: 400px;
+
+  // object-fit: cover → recadre sans déformer
+  object-fit: cover;
+
+  // Arrondi des coins
+  border-radius: var(--cover-border-radius, 0.75rem);
+
+  // Ombre légère sous l'image
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+// ─── Description du projet (rendu Markdown-like) ──────────────────────────────
+
+// Container de la description formatée
+.project-description {
+  // Espacement entre les éléments de la description
+  line-height: 1.8;
+
+  // ─── Titres dans la description ───
+  h1, h2, h3, h4, h5 {
+    // Couleur primaire pour les titres de section
+    color: #1a56db;
+
+    // Espacement au-dessus des titres
+    margin-top: 1.5rem;
+
+    // Espacement en-dessous des titres
+    margin-bottom: 0.75rem;
+
+    // Taille des titres (cascade décroissante)
+    font-weight: 700;
+  }
+
+  // Sépare visuellement les titres h2 avec une ligne sous le texte
+  h2 {
+    // Bordure inférieure pour les titres de section principaux
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+  }
+
+  // ─── Listes dans la description ───
+  ul, ol {
+    // Ajoute du padding pour décaler les listes par rapport au texte
+    padding-left: 1.5rem;
+
+    // Espacement entre chaque élément de liste
+    li {
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  // ─── Code inline dans la description ───
+  code {
+    // Fond légèrement grisé pour le code inline
+    background-color: #f3f4f6;
+
+    // Police monospace pour le code
+    font-family: "Fira Code", "Courier New", monospace;
+
+    // Padding léger autour du code
+    padding: 0.1rem 0.35rem;
+
+    // Arrondi des coins du code inline
+    border-radius: 0.25rem;
+
+    // Taille légèrement réduite
+    font-size: 0.875em;
+  }
+
+  // ─── Citations (blockquote) ───
+  blockquote {
+    // Bordure gauche colorée pour les citations
+    border-left: 4px solid #1a56db;
+
+    // Fond légèrement coloré
+    background-color: #eff6ff;
+
+    // Padding interne
+    padding: 0.75rem 1rem;
+
+    // Arrondi à droite
+    border-radius: 0 0.5rem 0.5rem 0;
+
+    // Italique pour les citations
+    font-style: italic;
+  }
+}
+
+// ─── Sidebar : card d'actions ─────────────────────────────────────────────────
+
+// Positionne la sidebar de manière sticky lors du défilement
+@media (min-width: 992px) {
+  // Uniquement sur grand écran (lg+) où la sidebar est sur le côté
+  .sticky-sidebar {
+    // Reste en haut de la fenêtre lors du scroll
+    position: sticky;
+
+    // Espace sous la navbar (hauteur navbar + 1rem)
+    top: calc(var(--navbar-height, 64px) + 1rem);
+  }
+}

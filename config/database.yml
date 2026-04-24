@@ -1,0 +1,43 @@
+# config/database.yml — configuration de la base de données par environnement
+# Rails lit ce fichier pour savoir où et comment se connecter à la BDD
+
+# ─── Configuration par défaut (partagée entre tous les environnements) ────────
+# &default est une ancre YAML : les environnements ci-dessous héritent de ces valeurs
+default: &default
+  # Adaptateur SQLite3 : base de données dans un fichier .sqlite3 (pas de serveur requis)
+  adapter: sqlite3
+
+  # Pool : nombre maximum de connexions simultanées à la BDD (pour les serveurs multi-thread)
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+  # Timeout : Rails attendra 5 secondes pour obtenir une connexion du pool
+  timeout: 5000
+
+# ─── Environnement de développement ──────────────────────────────────────────
+development:
+  # Hérite de la configuration par défaut (*default = référence à l'ancre)
+  <<: *default
+
+  # Nom de la base de données de développement (fichier créé dans db/)
+  database: db/development.sqlite3
+
+# ─── Environnement de test ────────────────────────────────────────────────────
+test:
+  # Hérite de la configuration par défaut
+  <<: *default
+
+  # BDD de test séparée de la BDD de dev (nettoyée entre chaque test)
+  database: db/test.sqlite3
+
+# ─── Environnement de production ─────────────────────────────────────────────
+production:
+  # En production, utilise PostgreSQL (plus robuste que SQLite pour la production)
+  # La gem pg est incluse dans le Gemfile pour cet environnement
+  adapter: postgresql
+
+  # L'URL complète de connexion Postgres est dans la variable d'environnement DATABASE_URL
+  # Heroku/Render/Fly.io définissent automatiquement cette variable
+  url: <%= ENV["DATABASE_URL"] %>
+
+  # Pool de connexions plus large en production (serveur multi-thread Puma)
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>

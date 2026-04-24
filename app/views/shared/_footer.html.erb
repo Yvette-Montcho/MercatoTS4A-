@@ -1,0 +1,59 @@
+<%# app/views/shared/_footer.html.erb — pied de page de l'application %>
+<%# Affiché en bas de chaque page via le layout application.html.erb %>
+
+<%# Footer Bootstrap sombre avec padding vertical généreux %>
+<footer class="bg-dark text-light py-4 mt-5">
+  <div class="container">
+    <div class="row">
+
+      <%# ─── Colonne 1 : Présentation de MercatoTS4A ─── %>
+      <div class="col-md-4 mb-3">
+        <%# Titre du footer avec icône %>
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-handshake me-2 text-warning"></i>MercatoTS4A
+        </h5>
+        <%# Description courte de la plateforme %>
+        <p class="text-secondary small">
+          La plateforme de formation d'équipes pour les projets finaux TS4A.
+          Trouvez les bons coéquipiers et lancez votre projet avec les meilleures chances de succès.
+        </p>
+      </div>
+
+      <%# ─── Colonne 2 : Liens rapides ─── %>
+      <div class="col-md-4 mb-3">
+        <%# Titre de la section liens %>
+        <h6 class="fw-bold text-warning">Navigation</h6>
+        <ul class="list-unstyled">
+          <%# Lien vers la liste des projets %>
+          <li><%= link_to "Tous les projets", projects_path, class: "text-secondary text-decoration-none" %></li>
+          <%# Lien vers la page de recherche %>
+          <li><%= link_to "Rechercher un projet", search_projects_path, class: "text-secondary text-decoration-none" %></li>
+          <%# Lien de création de projet si connecté %>
+          <% if user_signed_in? %>
+            <li><%= link_to "Proposer un projet", new_project_path, class: "text-secondary text-decoration-none" %></li>
+          <% end %>
+        </ul>
+      </div>
+
+      <%# ─── Colonne 3 : Informations ─── %>
+      <div class="col-md-4 mb-3">
+        <%# Titre de la section infos %>
+        <h6 class="fw-bold text-warning">Informations</h6>
+        <ul class="list-unstyled text-secondary small">
+          <%# Dates importantes du mercato %>
+          <li><i class="fa-solid fa-calendar me-1"></i>Ouverture : Semaine 8, Jeudi</li>
+          <li><i class="fa-solid fa-lock me-1"></i>Verrouillage : Semaine 9, Jeudi 23h59</li>
+          <li><i class="fa-solid fa-flag-checkered me-1"></i>Fin du mercato : Semaine 10, Jeudi 23h59</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <%# ─── Ligne de copyright ─── %>
+    <hr class="border-secondary">
+    <div class="text-center text-secondary small">
+      <%# Affichage de l'année courante via Ruby %>
+      &copy; <%= Time.current.year %> MercatoTS4A — Fait avec ❤️ par TS4A
+    </div>
+  </div>
+</footer>

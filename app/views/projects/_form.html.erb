@@ -1,0 +1,161 @@
+<%# app/views/projects/_form.html.erb — formulaire partagé pour créer et modifier un projet %>
+<%# Utilisé dans new.html.erb et edit.html.erb via render "form", project: @project %>
+<%# Variable locale : project (objet Project, vide pour new ou existant pour edit) %>
+
+<%# form_with génère un <form> Rails avec protection CSRF automatique %>
+<%# model: project → détermine si c'est un POST (création) ou PATCH (mise à jour) %>
+<%= form_with model: project, local: true, class: "needs-validation" do |form| %>
+
+  <%# ─── Affichage des erreurs de validation ─── %>
+  <%# Affiche un résumé des erreurs si le projet n'a pas passé les validations %>
+  <% if project.errors.any? %>
+    <div class="alert alert-danger">
+      <%# Titre du bloc d'erreurs avec le nombre d'erreurs trouvées %>
+      <h6><i class="fa-solid fa-circle-xmark me-2"></i>
+        <%= project.errors.count %> erreur(s) ont empêché la sauvegarde :
+      </h6>
+      <ul class="mb-0">
+        <%# Liste chaque message d'erreur (ex: "Titre ne peut pas être vide") %>
+        <% project.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# ─── Champ : Titre du projet ─── %>
+  <div class="mb-3">
+    <%# Label associé au champ (attribut for → accessibilité) %>
+    <%= form.label :title, "Titre du projet *", class: "form-label fw-bold" %>
+    <%# Champ texte pour le titre, avec placeholder et compteur de caractères %>
+    <%= form.text_field :title,
+                        class: "form-control #{"is-invalid" if project.errors[:title].any?}",
+                        placeholder: "Ex: MercatoTS4A — La plateforme de formation d'équipes",
+                        maxlength: 100 %>
+    <%# Indique la limite de caractères %>
+    <div class="form-text">Maximum 100 caractères.</div>
+    <%# Message d'erreur inline pour le titre %>
+    <% if project.errors[:title].any? %>
+      <div class="invalid-feedback"><%= project.errors[:title].first %></div>
+    <% end %>
+  </div>
+
+  <%# ─── Champ : Description du projet (Markdown) ─── %>
+  <div class="mb-3">
+    <%= form.label :description, "Description du projet *", class: "form-label fw-bold" %>
+    <%# Zone de texte multiligne pour la description en Markdown %>
+    <%= form.text_area :description,
+                       class: "form-control #{"is-invalid" if project.errors[:description].any?}",
+                       rows: 12,
+                       placeholder: "Décrivez votre projet en suivant le plan recommandé :
+## 1. Présentation
+Décrivez le besoin et votre application...
+
+## 2. Parcours utilisateur
+Décrivez l'expérience utilisateur...
+
+## 3. Techniquement
+Stack technique, BDD, APIs...
+
+## 4. MVP - Version minimaliste (Semaine 1)
+Ce que vous livrerez en fin de première semaine...
+
+## 5. Version finale (Semaine 2)
+Les fonctionnalités supplémentaires..." %>
+    <div class="form-text">Utilisez la syntaxe Markdown pour structurer votre description.</div>
+    <% if project.errors[:description].any? %>
+      <div class="invalid-feedback"><%= project.errors[:description].first %></div>
+    <% end %>
+  </div>
+
+  <%# ─── Champ : Stack technique ─── %>
+  <div class="mb-3">
+    <%= form.label :technologies, "Stack technique", class: "form-label fw-bold" %>
+    <%# Champ texte pour les technologies (séparées par des virgules) %>
+    <%= form.text_field :technologies,
+                        class: "form-control",
+                        placeholder: "Ex: Ruby on Rails, PostgreSQL, Bootstrap, Stimulus, Cloudinary" %>
+    <div class="form-text">Séparez les technologies par des virgules.</div>
+  </div>
+
+  <%# ─── Champ : Taille de l'équipe ─── %>
+  <div class="mb-3">
+    <%= form.label :team_size, "Taille de l'équipe *", class: "form-label fw-bold" %>
+    <%# Menu déroulant : 4 ou 5 membres (règle TS4A) %>
+    <%= form.select :team_size,
+                    [["4 personnes (recommandé)", 4], ["5 personnes", 5]],
+                    { include_blank: "Choisissez la taille de l'équipe" },
+                    class: "form-select #{"is-invalid" if project.errors[:team_size].any?}" %>
+    <div class="form-text">Les équipes doivent être de 4 ou 5 personnes (vous inclus).</div>
+    <% if project.errors[:team_size].any? %>
+      <div class="invalid-feedback"><%= project.errors[:team_size].first %></div>
+    <% end %>
+  </div>
+
+  <%# ─── Champ : Image de couverture (Active Storage) ─── %>
+  <div class="mb-3">
+    <%= form.label :cover_image, "Image de couverture", class: "form-label fw-bold" %>
+
+    <%# Prévisualisation de l'image existante (en mode édition) %>
+    <% if project.cover_image.attached? %>
+      <div class="mb-2">
+        <%# Affiche l'image actuelle en miniature %>
+        <%= image_tag project.cover_image.variant(resize_to_fill: [200, 100]),
+                      class: "img-thumbnail",
+                      alt: "Image actuelle du projet" %>
+        <small class="text-muted d-block">Image actuelle. Chargez-en une nouvelle pour la remplacer.</small>
+      </div>
+    <% end %>
+
+    <%# Input file pour uploader une nouvelle image de couverture %>
+    <%# accept → filtre les types de fichiers autorisés dans le sélecteur de fichiers %>
+    <%= form.file_field :cover_image,
+                        class: "form-control",
+                        accept: "image/png,image/jpeg,image/webp" %>
+    <div class="form-text">Formats acceptés : PNG, JPG, WebP. Taille max : 5 Mo.</div>
+  </div>
+
+  <%# ─── Champ : Documents (Active Storage has_many_attached) ─── %>
+  <div class="mb-4">
+    <%= form.label :documents, "Documents du projet", class: "form-label fw-bold" %>
+
+    <%# Affiche la liste des documents déjà attachés (en mode édition) %>
+    <% if project.documents.attached? %>
+      <div class="mb-2">
+        <small class="text-muted">Documents actuels :</small>
+        <ul class="list-unstyled ms-2">
+          <%# Liste chaque document avec son nom et sa taille %>
+          <% project.documents.each do |doc| %>
+            <li>
+              <i class="fa-solid fa-file me-1 text-muted"></i>
+              <%# Nom du fichier uploadé via Active Storage %>
+              <small><%= doc.filename %> (<%= number_to_human_size(doc.byte_size) %>)</small>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%# Input file multiple pour uploader des documents (cahier des charges, maquettes) %>
+    <%# multiple: true → permet de sélectionner plusieurs fichiers en même temps %>
+    <%= form.file_field :documents,
+                        multiple: true,
+                        class: "form-control" %>
+    <div class="form-text">
+      Cahier des charges, maquettes, etc. Plusieurs fichiers acceptés.
+    </div>
+  </div>
+
+  <%# ─── Boutons d'action du formulaire ─── %>
+  <div class="d-flex gap-3">
+    <%# Bouton de soumission principal %>
+    <%= form.submit project.new_record? ? "Créer le projet" : "Enregistrer les modifications",
+                    class: "btn btn-primary btn-lg" %>
+
+    <%# Bouton d'annulation : retourne à la liste ou au détail du projet %>
+    <%= link_to "Annuler",
+                project.new_record? ? projects_path : project_path(project),
+                class: "btn btn-outline-secondary btn-lg" %>
+  </div>
+
+<% end %>

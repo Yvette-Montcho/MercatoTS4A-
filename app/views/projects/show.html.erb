@@ -1,0 +1,224 @@
+<%# app/views/projects/show.html.erb — page de détail d'un projet du mercato %>
+<%# Affiche toutes les informations d'un projet : description, équipe, documents, actions %>
+
+<%# Définit le titre de la page avec le nom du projet %>
+<% content_for :title, @project.title %>
+
+<div class="container py-5">
+  <div class="row g-5">
+
+    <%# ─── Colonne principale (gauche) : infos du projet ─── %>
+    <div class="col-lg-8">
+
+      <%# Image de couverture du projet (Active Storage) %>
+      <% if @project.cover_image.attached? %>
+        <%# Affiche l'image originale redimensionnée pour la page de détail %>
+        <%= image_tag @project.cover_image.variant(resize_to_limit: [900, 400]),
+                      class: "img-fluid rounded mb-4 w-100 project-cover-detail",
+                      alt: "Couverture de #{@project.title}" %>
+      <% end %>
+
+      <%# Titre et statut du projet %>
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <h1 class="fw-bold"><%= @project.title %></h1>
+        <%# Badge de statut coloré selon l'état du projet %>
+        <span class="badge fs-6 <%= project_status_badge_class(@project) %>">
+          <%= project_status_label(@project) %>
+        </span>
+      </div>
+
+      <%# Informations du porteur et date de création %>
+      <p class="text-muted mb-4">
+        <i class="fa-solid fa-user me-1"></i>Proposé par
+        <%# Lien vers le profil du porteur %>
+        <%= link_to @project.owner.full_name, user_path(@project.owner) %>
+        ·
+        <i class="fa-regular fa-calendar ms-2 me-1"></i>
+        <%# Date de création formatée en français %>
+        <%= l(@project.created_at, format: :long) %>
+      </p>
+
+      <%# ─── Description du projet (en Markdown) ─── %>
+      <div class="project-description mb-5">
+        <h4 class="fw-bold mb-3 border-bottom pb-2">Description du projet</h4>
+        <%# simple_format convertit les sauts de ligne en balises <p> %>
+        <%# Dans une version avancée, on pourrait utiliser RedCarpet pour le Markdown %>
+        <%= simple_format @project.description %>
+      </div>
+
+      <%# ─── Technologies utilisées ─── %>
+      <% if @project.technologies.present? %>
+        <div class="technologies mb-5">
+          <h5 class="fw-bold mb-3">Stack technique</h5>
+          <%# Affiche chaque technologie comme un badge %>
+          <% @project.technologies.split(",").each do |tech| %>
+            <span class="badge bg-secondary me-1 mb-1 fs-6"><%= tech.strip %></span>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%# ─── Documents attachés (Active Storage has_many_attached) ─── %>
+      <% if @project.documents.attached? %>
+        <div class="documents mb-5">
+          <h5 class="fw-bold mb-3">
+            <i class="fa-solid fa-paperclip me-2"></i>Documents du projet
+          </h5>
+          <ul class="list-group">
+            <%# Itère sur chaque document attaché au projet %>
+            <% @project.documents.each do |document| %>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <%# Nom du fichier tel qu'il a été uploadé %>
+                <span>
+                  <i class="fa-solid fa-file me-2 text-muted"></i>
+                  <%= document.filename %>
+                </span>
+                <%# Lien de téléchargement du document (Rails génère l'URL Active Storage) %>
+                <%= link_to "Télécharger", rails_blob_path(document, disposition: :attachment),
+                            class: "btn btn-sm btn-outline-primary" %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+    </div>
+
+    <%# ─── Colonne latérale (droite) : équipe et actions ─── %>
+    <div class="col-lg-4">
+
+      <%# ─── Card : Actions disponibles ─── %>
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="card-title fw-bold mb-3">Actions</h5>
+
+          <%# Bouton pour rejoindre l'équipe (si applicable) %>
+          <% if user_signed_in? %>
+            <% if @project.open_for_applications? && !current_user.member_of?(@project) && @project.owner != current_user %>
+              <%# Formulaire de candidature (POST vers MembershipsController#create) %>
+              <%= button_to "Rejoindre l'équipe",
+                            project_memberships_path(@project),
+                            method: :post,
+                            class: "btn btn-success w-100 mb-2" %>
+
+            <% elsif @user_membership %>
+              <%# L'utilisateur est déjà candidat : affiche le statut et le bouton de retrait %>
+              <div class="alert alert-info py-2 mb-2">
+                <small>Statut : <strong><%= @user_membership.membership_status %></strong></small>
+              </div>
+              <%# Bouton pour retirer sa candidature %>
+              <%= button_to "Retirer ma candidature",
+                            project_membership_path(@project, @user_membership),
+                            method: :delete,
+                            data: { confirm: "Êtes-vous sûr de vouloir quitter ce projet ?" },
+                            class: "btn btn-outline-danger w-100 mb-2" %>
+
+            <% elsif @project.owner == current_user %>
+              <%# Actions du porteur du projet %>
+
+              <%# Bouton de modification du projet %>
+              <%= link_to "Modifier le projet", edit_project_path(@project),
+                          class: "btn btn-outline-primary w-100 mb-2" %>
+
+              <%# Bouton de soumission à la validation (si encore en brouillon) %>
+              <% if @project.draft? %>
+                <%# Soumet le projet en changeant le statut à :pending %>
+                <%= button_to "Soumettre à validation",
+                              project_path(@project, project: { status: :pending }),
+                              method: :patch,
+                              class: "btn btn-primary w-100 mb-2" %>
+              <% end %>
+
+              <%# Bouton de verrouillage (si validé et équipe complète) %>
+              <% if @project.validated? %>
+                <%= button_to "Verrouiller l'équipe",
+                              lock_project_path(@project),
+                              method: :patch,
+                              data: { confirm: "Êtes-vous sûr ? Cette action est irréversible." },
+                              class: "btn btn-warning w-100 mb-2" %>
+              <% end %>
+
+              <%# Bouton de suppression (uniquement pour les brouillons) %>
+              <% if @project.draft? %>
+                <%= button_to "Supprimer le projet",
+                              project_path(@project),
+                              method: :delete,
+                              data: { confirm: "Êtes-vous sûr de vouloir supprimer ce projet ?" },
+                              class: "btn btn-outline-danger w-100" %>
+              <% end %>
+            <% end %>
+          <% else %>
+            <%# Invite les visiteurs non connectés à se connecter pour candidater %>
+            <%= link_to "Connectez-vous pour rejoindre", new_user_session_path,
+                        class: "btn btn-primary w-100" %>
+          <% end %>
+        </div>
+      </div>
+
+      <%# ─── Card : Membres de l'équipe ─── %>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title fw-bold mb-3">
+            <i class="fa-solid fa-users me-2"></i>L'équipe
+            <span class="badge bg-secondary ms-2">
+              <%# Compte membres + porteur %>
+              <%= @members.count + 1 %>/<%= @project.team_size %>
+            </span>
+          </h5>
+
+          <%# Liste des membres de l'équipe %>
+          <ul class="list-unstyled">
+            <%# Porteur du projet (toujours en premier) %>
+            <li class="d-flex align-items-center mb-3">
+              <%# Avatar du porteur %>
+              <% if @project.owner.avatar.attached? %>
+                <%= image_tag @project.owner.avatar.variant(resize_to_fill: [40, 40]),
+                              class: "rounded-circle me-2",
+                              alt: "Avatar de #{@project.owner.full_name}" %>
+              <% else %>
+                <div class="bg-primary rounded-circle me-2 d-flex align-items-center justify-content-center text-white" style="width:40px;height:40px;">
+                  <%= @project.owner.first_name[0].upcase %>
+                </div>
+              <% end %>
+              <div>
+                <%# Lien vers le profil du porteur %>
+                <%= link_to @project.owner.full_name, user_path(@project.owner), class: "fw-bold text-decoration-none" %>
+                <%# Badge indiquant le rôle de porteur %>
+                <br><span class="badge bg-primary" style="font-size:0.65rem;">Porteur</span>
+              </div>
+            </li>
+
+            <%# Membres ayant rejoint le projet %>
+            <% @members.each do |member| %>
+              <li class="d-flex align-items-center mb-3">
+                <%# Avatar du membre %>
+                <% if member.avatar.attached? %>
+                  <%= image_tag member.avatar.variant(resize_to_fill: [40, 40]),
+                                class: "rounded-circle me-2",
+                                alt: "Avatar de #{member.full_name}" %>
+                <% else %>
+                  <div class="bg-secondary rounded-circle me-2 d-flex align-items-center justify-content-center text-white" style="width:40px;height:40px;">
+                    <%= member.first_name[0].upcase %>
+                  </div>
+                <% end %>
+                <div>
+                  <%= link_to member.full_name, user_path(member), class: "text-decoration-none" %>
+                </div>
+              </li>
+            <% end %>
+
+            <%# Affiche les places vides restantes dans l'équipe %>
+            <% @project.available_spots.times do %>
+              <li class="d-flex align-items-center mb-2">
+                <div class="border border-dashed rounded-circle me-2 d-flex align-items-center justify-content-center text-muted" style="width:40px;height:40px;">
+                  <i class="fa-solid fa-user-plus" style="font-size:0.8rem;"></i>
+                </div>
+                <span class="text-muted fst-italic">Place disponible</span>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

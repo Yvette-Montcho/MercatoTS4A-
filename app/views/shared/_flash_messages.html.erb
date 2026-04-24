@@ -1,0 +1,49 @@
+<%# app/views/shared/_flash_messages.html.erb — affiche les notifications temporaires %>
+<%# Les messages flash sont stockés en session et disparaissent après un affichage %>
+
+<%# Conteneur des messages flash %>
+<div class="flash-messages-container">
+
+  <%# ─── Message de succès (notice) ─── %>
+  <%# flash[:notice] est utilisé pour les confirmations d'actions réussies %>
+  <% if flash[:notice].present? %>
+    <%# alert-success Bootstrap : fond vert avec icône de validation %>
+    <div class="alert alert-success alert-dismissible fade show m-0 rounded-0" role="alert">
+      <%# Icône Font Awesome de validation %>
+      <i class="fa-solid fa-circle-check me-2"></i>
+      <%# Contenu du message flash (texte défini dans le controller) %>
+      <%= flash[:notice] %>
+      <%# Bouton de fermeture Bootstrap : l'utilisateur peut cacher le message %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+  <% end %>
+
+  <%# ─── Message d'erreur/avertissement (alert) ─── %>
+  <%# flash[:alert] est utilisé pour les erreurs, interdictions et avertissements %>
+  <% if flash[:alert].present? %>
+    <%# alert-danger Bootstrap : fond rouge avec icône d'alerte %>
+    <div class="alert alert-danger alert-dismissible fade show m-0 rounded-0" role="alert">
+      <%# Icône Font Awesome d'alerte %>
+      <i class="fa-solid fa-triangle-exclamation me-2"></i>
+      <%# Contenu du message d'erreur %>
+      <%= flash[:alert] %>
+      <%# Bouton de fermeture Bootstrap %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+  <% end %>
+
+  <%# ─── Message d'information (info) ─── %>
+  <%# flash[:info] est utilisé pour les informations neutres %>
+  <% if flash[:info].present? %>
+    <%# alert-info Bootstrap : fond bleu avec icône d'information %>
+    <div class="alert alert-info alert-dismissible fade show m-0 rounded-0" role="alert">
+      <%# Icône Font Awesome d'information %>
+      <i class="fa-solid fa-circle-info me-2"></i>
+      <%# Contenu du message d'information %>
+      <%= flash[:info] %>
+      <%# Bouton de fermeture Bootstrap %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+  <% end %>
+
+</div>

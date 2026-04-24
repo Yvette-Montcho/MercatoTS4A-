@@ -1,0 +1,37 @@
+<%# app/views/projects/edit.html.erb — page de modification d'un projet existant %>
+<%# Réutilise le même formulaire partagé que la création (DRY — Don't Repeat Yourself) %>
+
+<%# Titre de l'onglet avec le nom du projet %>
+<% content_for :title, "Modifier #{@project.title}" %>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+
+    <%# Colonne principale centrée %>
+    <div class="col-lg-8">
+
+      <%# En-tête de la page d'édition %>
+      <div class="mb-4">
+        <h1 class="fw-bold">
+          <i class="fa-solid fa-pen-to-square text-primary me-2"></i>Modifier le projet
+        </h1>
+        <%# Affiche le titre actuel du projet pour rappel contextuel %>
+        <p class="text-muted">Vous modifiez : <strong><%= @project.title %></strong></p>
+      </div>
+
+      <%# Avertissement si le projet est déjà soumis (pending ou validé) %>
+      <% unless @project.draft? %>
+        <div class="alert alert-warning mb-4">
+          <i class="fa-solid fa-triangle-exclamation me-2"></i>
+          <strong>Attention :</strong> Ce projet a déjà été soumis pour validation.
+          Les modifications pourraient nécessiter une nouvelle validation de l'équipe TS4A.
+        </div>
+      <% end %>
+
+      <%# Rendu du formulaire partagé avec l'objet @project existant %>
+      <%# form_with détecte que @project est persisté → génère un PATCH, pas un POST %>
+      <%= render "form", project: @project %>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+// app/assets/stylesheets/components/_project_card.scss — styles des cards de projets
+// Ce fichier est importé dans application.scss via @import "components/project_card"
+
+// ─── Card de projet ───────────────────────────────────────────────────────────
+
+// Styles de base de toutes les project-cards
+.project-card {
+  // Transition fluide pour les effets de survol (transform + ombre)
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  // Assure que le contenu ne déborde pas des bords arrondis
+  overflow: hidden;
+
+  // Efface les bordures héritées de Bootstrap (on utilise notre propre ombre)
+  border: none !important;
+
+  // ─── Effet de survol : la card "se lève" légèrement ───
+  &:hover {
+    // Déplace la card vers le haut de 4px pour un effet de relief
+    transform: translateY(-4px);
+
+    // Renforce l'ombre portée pour accentuer l'effet de profondeur
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+                0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+// ─── Image de couverture de la card ───────────────────────────────────────────
+
+// Image de couverture (quand une image Active Storage est disponible)
+.project-cover {
+  // Hauteur fixe pour toutes les images → grille uniforme
+  height: 180px;
+
+  // object-fit: cover → recadre l'image pour remplir l'espace sans déformation
+  object-fit: cover;
+
+  // Largeur pleine de la card
+  width: 100%;
+}
+
+// Placeholder coloré quand pas d'image de couverture
+.project-cover-placeholder {
+  // Même hauteur que les vraies images pour une grille cohérente
+  height: 180px;
+
+  // Fond dégradé en utilisant la couleur primaire de l'app
+  background: linear-gradient(135deg, var(--bs-primary), darken(#1a56db, 15%));
+
+  // Assure que l'icône est bien centrée
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ─── Badges de statut colorés ─────────────────────────────────────────────────
+
+// Badge "Brouillon" : gris neutre
+.badge-draft {
+  background-color: #6b7280;
+  color: white;
+}
+
+// Badge "En attente" : orange — validation en cours
+.badge-pending {
+  background-color: #f59e0b;
+  color: #1f2937;
+}
+
+// Badge "Validé" : vert — le projet est ouvert aux candidatures
+.badge-validated {
+  background-color: #0e9f6e;
+  color: white;
+}
+
+// Badge "Verrouillé" : bleu foncé — équipe complète et confirmée
+.badge-locked {
+  background-color: #1e40af;
+  color: white;
+}
+
+// Badge "Refusé" : rouge — projet non accepté par TS4A
+.badge-rejected {
+  background-color: #e02424;
+  color: white;
+}

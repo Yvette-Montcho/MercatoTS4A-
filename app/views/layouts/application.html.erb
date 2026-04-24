@@ -1,0 +1,56 @@
+<%# app/views/layouts/application.html.erb — template HTML principal partagé par toutes les pages %>
+<%# Toutes les vues Rails sont rendues à l'intérieur de ce layout via <%= yield %> %>
+
+<!DOCTYPE html>
+<%# Définit la langue principale du document pour l'accessibilité et le SEO %>
+<html lang="fr">
+  <head>
+    <%# Encodage UTF-8 : supporte les caractères accentués français (é, è, ê, à, etc.) %>
+    <meta charset="UTF-8">
+
+    <%# Viewport responsive : adapte l'affichage à la largeur de l'écran (mobile-first) %>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <%# Titre de la page : chaque vue peut surcharger avec content_for(:title) %>
+    <title><%= content_for?(:title) ? "#{yield(:title)} | MercatoTS4A" : "MercatoTS4A — Trouvez votre équipe" %></title>
+
+    <%# Description meta pour le SEO : chaque vue peut personnaliser avec content_for %>
+    <meta name="description" content="<%= content_for?(:description) ? yield(:description) : 'La plateforme de formation d\'équipes pour les projets finaux TS4A' %>">
+
+    <%# CSRF meta tag : Rails l'utilise pour la protection CSRF dans les requêtes AJAX %>
+    <%= csrf_meta_tags %>
+
+    <%# Content Security Policy : nonce unique pour sécuriser les scripts inline %>
+    <%= csp_meta_tag %>
+
+    <%# ─── Asset Pipeline : inclusion des feuilles de style ─── %>
+    <%# stylesheet_link_tag charge application.css (compilé depuis tous les SCSS) %>
+    <%# "data-turbo-track": "reload" → Turbo recharge la page si le CSS change %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+
+    <%# ─── Asset Pipeline : inclusion des fichiers JavaScript ─── %>
+    <%# javascript_include_tag charge application.js (compilé depuis tous les JS) %>
+    <%# defer → le script est chargé après le HTML pour ne pas bloquer le rendu %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  </head>
+
+  <body>
+    <%# ─── Navigation principale ─── %>
+    <%# Partiel partagé entre toutes les pages (navbar Bootstrap) %>
+    <%= render "shared/navbar" %>
+
+    <%# ─── Notifications flash (messages temporaires) ─── %>
+    <%# Affiche les messages de succès, erreur ou info après une action %>
+    <%= render "shared/flash_messages" %>
+
+    <%# ─── Contenu principal de la page ─── %>
+    <%# yield insère ici le contenu spécifique à chaque vue %>
+    <main class="container-fluid px-0">
+      <%= yield %>
+    </main>
+
+    <%# ─── Pied de page ─── %>
+    <%# Partiel partagé pour le footer de l'application %>
+    <%= render "shared/footer" %>
+  </body>
+</html>

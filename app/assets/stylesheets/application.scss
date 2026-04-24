@@ -1,0 +1,57 @@
+// app/assets/stylesheets/application.scss — feuille de style principale de l'application
+// L'Asset Pipeline compile ce fichier SCSS + tous les imports en un seul CSS minifié en production
+
+// ─── Import Bootstrap ──────────────────────────────────────────────────────────
+// Importe les variables Bootstrap AVANT d'importer Bootstrap pour pouvoir les surcharger
+// @import doit précéder l'import de Bootstrap pour que les overrides fonctionnent
+@import "variables";
+
+// Importe Bootstrap 5 complet (grille, composants, utilitaires)
+// La gem bootstrap rend ce fichier disponible dans le load path de Sprockets
+@import "bootstrap";
+
+// ─── Import Font Awesome ───────────────────────────────────────────────────────
+// Importe Font Awesome 6 pour les icônes vectorielles (fa-solid, fa-regular, etc.)
+@import "font-awesome";
+
+// ─── Imports des modules SCSS de l'application ────────────────────────────────
+// Chaque module correspond à une partie de l'interface utilisateur
+// Sprockets résout les chemins relatifs automatiquement
+
+// Styles de la navigation (navbar)
+@import "components/navbar";
+
+// Styles des cards de projets
+@import "components/project_card";
+
+// Styles de la page d'accueil (hero, stats, how-it-works)
+@import "pages/home";
+
+// Styles de la page de détail d'un projet
+@import "pages/project_show";
+
+// Styles des formulaires personnalisés
+@import "components/forms";
+
+// ─── Styles globaux ────────────────────────────────────────────────────────────
+
+// Applique un scroll fluide pour les ancres internes (#section)
+html {
+  // smooth → animation de défilement douce au lieu d'un saut brutal
+  scroll-behavior: smooth;
+}
+
+// Police de base : utilise la police système optimisée pour chaque OS
+body {
+  // Utilise la variable Bootstrap pour la famille de police
+  font-family: var(--bs-font-sans-serif);
+
+  // Couleur de fond légèrement grisée pour les pages (plus doux que le blanc pur)
+  background-color: #f8f9fa;
+}
+
+// Supprime la marge inférieure du dernier élément dans les containers flex
+// Évite les espaces vides indésirables en bas des cards
+.card-body > *:last-child {
+  margin-bottom: 0;
+}

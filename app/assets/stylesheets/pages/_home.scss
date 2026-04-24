@@ -1,0 +1,94 @@
+// app/assets/stylesheets/pages/_home.scss — styles spécifiques à la page d'accueil
+// Section hero, statistiques et "comment ça marche"
+
+// ─── Section Hero ─────────────────────────────────────────────────────────────
+
+// Bannière principale de la page d'accueil
+.hero-section {
+  // Dégradé de gauche à droite : bleu primaire → bleu plus foncé
+  background: linear-gradient(135deg, #1a56db 0%, #1139a3 100%) !important;
+
+  // Position relative pour les pseudo-éléments décoratifs
+  position: relative;
+
+  // Masque les débordements (pour les cercles décoratifs)
+  overflow: hidden;
+
+  // ─── Décoration géométrique en arrière-plan ───
+  // Cercle décoratif en haut à droite (effet de profondeur)
+  &::before {
+    // Pseudo-élément positionné en haut à droite
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -100px;
+
+    // Grand cercle semi-transparent
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+
+    // Passe derrière le contenu texte
+    z-index: 0;
+  }
+
+  // Assure que le contenu est devant les décorations
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ─── Section Statistiques ─────────────────────────────────────────────────────
+
+// Styles des blocs de statistiques (nombre de projets, participants, etc.)
+.stat-item {
+  // Padding vertical pour espacer les stats
+  padding: 0.5rem 0;
+
+  // ─── Chiffre principal de la stat ───
+  h3 {
+    // Grande taille pour l'impact visuel
+    font-size: 2rem;
+
+    // Légèrement compressé verticalement
+    line-height: 1.2;
+  }
+}
+
+// ─── Section "Comment ça marche" ──────────────────────────────────────────────
+
+// Cards des étapes du processus
+.step-card {
+  // Arrondi des coins des cards d'étapes
+  border-radius: 1rem;
+
+  // Transition pour l'effet de survol
+  transition: transform 0.2s ease;
+
+  // ─── Léger soulèvement au survol ───
+  &:hover {
+    // Remonte la card légèrement
+    transform: translateY(-4px);
+  }
+}
+
+// Cercle numéroté de chaque étape
+.step-number {
+  // Taille fixe du cercle
+  width: 60px;
+  height: 60px;
+
+  // Taille de la police du numéro
+  font-size: 1.5rem;
+  font-weight: 700;
+
+  // Assure le centrage du numéro
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  // Marge automatique pour centrer le cercle dans la colonne
+  margin: 0 auto 1rem auto;
+}

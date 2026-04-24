@@ -1,0 +1,47 @@
+# config/storage.yml — configuration des services de stockage Active Storage
+# Définit où et comment Rails stocke les fichiers uploadés (images, documents, etc.)
+
+# ─── Service Local (Développement) ───────────────────────────────────────────
+# Stocke les fichiers dans un dossier local sur le serveur
+# Parfait pour le développement : simple, rapide, pas de configuration externe
+local:
+  # Adaptateur local : écrit les fichiers dans un répertoire du projet
+  service: Disk
+
+  # Dossier racine de stockage des uploads (relatif à la racine du projet Rails)
+  # Le dossier storage/ est créé automatiquement par Rails
+  root: <%= Rails.root.join("storage") %>
+
+# ─── Service Test ─────────────────────────────────────────────────────────────
+# Service de stockage séparé pour l'environnement de test
+# Évite de polluer les fichiers de développement lors des tests
+test:
+  # Utilise aussi le disque local pour les tests
+  service: Disk
+
+  # Dossier séparé pour les fichiers de test (nettoyé après chaque test)
+  root: <%= Rails.root.join("tmp/storage") %>
+
+# ─── Service Amazon S3 (Production recommandée) ───────────────────────────────
+# Stocke les fichiers dans un bucket S3 AWS (scalable, redondant, CDN possible)
+# Décommentez et configurez ce bloc pour la production sur AWS
+# amazon:
+#   service: S3
+#   # Clé d'accès AWS (depuis les variables d'environnement pour la sécurité)
+#   access_key_id: <%= ENV["AWS_ACCESS_KEY_ID"] %>
+#   # Clé secrète AWS
+#   secret_access_key: <%= ENV["AWS_SECRET_ACCESS_KEY"] %>
+#   # Région du bucket S3
+#   region: eu-west-3
+#   # Nom du bucket S3 (doit être créé au préalable dans la console AWS)
+#   bucket: <%= ENV["AWS_BUCKET"] %>
+
+# ─── Service Cloudinary (Alternative populaire pour les images) ───────────────
+# Cloudinary offre des transformations d'images à la volée (redimensionnement, filtres)
+# Très populaire avec Heroku car il a un tier gratuit généreux
+# cloudinary:
+#   service: Cloudinary
+#   # API key Cloudinary (depuis les variables d'environnement)
+#   cloud_name: <%= ENV["CLOUDINARY_CLOUD_NAME"] %>
+#   api_key: <%= ENV["CLOUDINARY_API_KEY"] %>
+#   api_secret: <%= ENV["CLOUDINARY_API_SECRET"] %>

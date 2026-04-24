@@ -1,0 +1,62 @@
+// app/assets/stylesheets/components/_navbar.scss — styles de la barre de navigation
+// Personnalise la navbar Bootstrap pour le design MercatoTS4A
+
+// ─── Navbar principale ────────────────────────────────────────────────────────
+
+// Container de la navbar sticky en haut de page
+.navbar {
+  // Hauteur fixe de la navbar pour les calculs de layout
+  min-height: var(--navbar-height, 64px);
+
+  // Ombre légère pour séparer la navbar du contenu sous-jacent
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+// ─── Logo de la navbar ────────────────────────────────────────────────────────
+
+// Personnalise la taille et l'espacement du logo dans la navbar
+.navbar-brand {
+  // Taille de police légèrement plus grande que le texte standard
+  font-size: 1.2rem;
+
+  // Espacement vertical pour centrer le logo dans la navbar
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+// ─── Liens de navigation actifs ───────────────────────────────────────────────
+
+// Style du lien de navigation correspondant à la page courante
+.nav-link.active-nav {
+  // Fond légèrement plus clair pour indiquer la page active
+  background-color: rgba(255, 255, 255, 0.15);
+
+  // Arrondit les coins du fond du lien actif
+  border-radius: 0.375rem;
+
+  // Texte blanc et gras pour le lien actif
+  color: white !important;
+  font-weight: 600;
+}
+
+// ─── Menu déroulant utilisateur ───────────────────────────────────────────────
+
+// Assure que le menu déroulant est bien positionné à droite sur mobile
+.dropdown-menu-end {
+  // Aligne le menu déroulant sur le bord droit du bouton déclencheur
+  right: 0;
+  left: auto;
+}
+
+// Arrondit les bords du menu déroulant
+.navbar .dropdown-menu {
+  // Bordure arrondie pour un look moderne
+  border-radius: 0.5rem;
+
+  // Ombre portée pour le menu déroulant
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+              0 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+  // Supprime la bordure Bootstrap par défaut
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}

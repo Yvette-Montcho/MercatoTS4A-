@@ -1,0 +1,38 @@
+<%# app/views/projects/new.html.erb — page de création d'un nouveau projet %>
+<%# Affiche le formulaire de création avec des instructions pour le remplir %>
+
+<%# Titre de l'onglet du navigateur %>
+<% content_for :title, "Proposer un projet" %>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+
+    <%# Colonne principale centrée (8/12 sur desktop) %>
+    <div class="col-lg-8">
+
+      <%# En-tête de la page avec titre et description %>
+      <div class="mb-4">
+        <h1 class="fw-bold">
+          <i class="fa-solid fa-lightbulb text-warning me-2"></i>Proposer un projet
+        </h1>
+        <p class="text-muted lead">
+          Décrivez votre idée de projet final. Plus votre description est claire et détaillée,
+          plus elle sera attractive pour recruter des coéquipiers motivés !
+        </p>
+      </div>
+
+      <%# Alerte informative sur le processus de validation %>
+      <div class="alert alert-info mb-4">
+        <i class="fa-solid fa-circle-info me-2"></i>
+        <strong>Comment ça marche ?</strong>
+        Après création, votre projet sera en <strong>brouillon</strong>. Vous pourrez le modifier
+        avant de le soumettre à l'équipe TS4A pour validation. Une fois validé, d'autres participants
+        pourront rejoindre votre équipe.
+      </div>
+
+      <%# Rendu du formulaire partagé avec l'objet @project initialisé dans le controller %>
+      <%= render "form", project: @project %>
+
+    </div>
+  </div>
+</div>
